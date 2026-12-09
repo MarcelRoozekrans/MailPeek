@@ -23,13 +23,11 @@ used during local development and in tests to capture outgoing mail. Two NuGet p
 ## Build and test
 
 Prerequisites: the .NET 11 SDK, which builds every target including `net11.0`, plus the .NET 10.0
-and ASP.NET Core 10.0 runtimes, which the `net10.0` test host needs; CI installs `10.0.x` and `11.0.x`. There is no `global.json`. `dotnet tool restore` installs GitVersion, which CI uses
-for the build and package version.
+and ASP.NET Core 10.0 runtimes, which the `net10.0` test host needs; CI installs `10.0.x` and `11.0.x`. There is no `global.json`.
 
 CI, `.github/workflows/ci.yml`:
 
 ```bash
-dotnet tool restore
 dotnet restore
 dotnet build --no-restore -c Release
 dotnet test --no-build -c Release --verbosity normal --collect "XPlat Code Coverage" --settings coverage.runsettings --results-directory TestResults
@@ -37,7 +35,7 @@ dotnet pack src/MailPeek/MailPeek.csproj --no-build -c Release -o ./artifacts
 dotnet pack src/MailPeek.Hosting.Aspire/MailPeek.Hosting.Aspire.csproj --no-build -c Release -o ./artifacts
 ```
 
-CI also passes `-p:Version=` and `-p:PackageVersion=` from GitVersion. Keep `--collect` and
+CI also passes `-p:Version=` and `-p:PackageVersion=` from the release-please manifest version plus a `-ci.<run number>` suffix. Keep `--collect` and
 `--settings` together: the comment in `ci.yml` explains why coverage reads 0 at random without
 `--collect`.
 
@@ -75,8 +73,8 @@ dotnet test tests/MailPeek.Tests/MailPeek.Tests.csproj -f net11.0
   `GetFreePort()`, because the net10.0 and net11.0 test hosts run in parallel; never use a fixed
   port in a test.
 - The release version comes from release-please (`release-type: simple`) and `CHANGELOG.md` is
-  written by it; there is no `<Version>` in the project files. GitVersion only sets the version of
-  CI builds.
+  written by it; there is no `<Version>` in the project files. CI builds use the manifest version plus a
+  `-ci.<run number>` suffix.
 
 <!-- org-core:start sha256=08a88996bc9165f888fc0260607cfd0670cae128c323e16707c6b452ee66222d (generated from docker-nuc scripts/agents-md/org-core-personal.md; do not edit here) -->
 ## Org rules
