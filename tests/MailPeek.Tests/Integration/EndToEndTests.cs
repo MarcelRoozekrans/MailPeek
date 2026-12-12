@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Sockets;
+using MailKit;
 using MailKit.Net.Smtp;
 using MimeKit;
 using Microsoft.AspNetCore.Builder;
