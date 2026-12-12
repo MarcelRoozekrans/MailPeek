@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/MarcelRoozekrans/MailPeek/compare/v0.6.0...v0.6.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update MimeKit and MailKit to v5 ([#244](https://github.com/MarcelRoozekrans/MailPeek/issues/244)) ([119b686](https://github.com/MarcelRoozekrans/MailPeek/commit/119b68661fb4f82f7ea75e7f3402bb195bd56191))
+
 ## [0.6.0](https://github.com/MarcelRoozekrans/MailPeek/compare/v0.5.2...v0.6.0) (2026-12-12)
 
 
